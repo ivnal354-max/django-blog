@@ -1,16 +1,50 @@
-{% extends 'base.html' %}
-{% block title %}Регистрация{% endblock %}
-{% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-5">
-        <div class="card shadow-sm p-4">
-            <h3 class="mb-3">Регистрация</h3>
-            <form method="post">
-                {% csrf_token %}
-                {{ form.as_p }}
-                <button type="submit" class="btn btn-primary w-100">Зарегистрироваться</button>
-            </form>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Мой Блог{% endblock %}</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">Блог</a>
+        <div class="navbar-nav ms-auto align-items-center">
+            {% if user.is_authenticated %}
+                <a class="nav-link" href="{% url 'profile' %}">Профиль ({{ user.username }})</a>
+                <form action="{% url 'logout' %}" method="post" class="d-inline ms-2">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-light btn-sm">Выйти</button>
+                </form>
+            {% else %}
+                <a class="nav-link" href="{% url 'login' %}">Вход</a>
+                <a class="btn btn-primary btn-sm ms-2" href="{% url 'register' %}">Регистрация</a>
+            {% endif %}
         </div>
     </div>
+</nav>
+
+<div class="container flex-grow-1">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}{% endblock %}
 </div>
-{% endblock %}
+
+<footer class="bg-dark text-white text-center py-3 mt-5">
+    <div class="container">
+        <small>&copy; 2026 Проект «Блог» на Django</small>
+    </div>
+</footer>
+
+<script src="https://jsdelivr.net"></script>
+</body>
+</html>
