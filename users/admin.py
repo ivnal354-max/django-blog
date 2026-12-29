@@ -8,3 +8,4 @@ class CustomUserAdmin(UserAdmin):
         ('Дополнительно', {'fields': ('role', 'avatar', 'bio', 'is_subscribed')}),
     )
     list_display = ('username', 'email', 'role', 'is_subscribed', 'is_staff')
+
