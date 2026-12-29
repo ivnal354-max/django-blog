@@ -1,3 +1,20 @@
 from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin
+from .models import CustomUser
 
-# Register your models here.
+@admin.register(CustomUser)
+class CustomUserAdmin(UserAdmin):
+    fieldsets = UserAdmin.fieldsets + (
+        ('Дополнительно', {'fields': ('role', 'avatar', 'bio', 'is_subscribed')}),
+    )
+    list_display = ('username', 'email', 'role', 'is_subscribed', 'is_staff')
+from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin
+from .models import CustomUser
+
+@admin.register(CustomUser)
+class CustomUserAdmin(UserAdmin):
+    fieldsets = UserAdmin.fieldsets + (
+        ('Дополнительно', {'fields': ('role', 'avatar', 'bio', 'is_subscribed')}),
+    )
+    list_display = ('username', 'email', 'role', 'is_subscribed', 'is_staff')
